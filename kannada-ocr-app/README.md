@@ -1,70 +1,107 @@
-# Getting Started with Create React App
+# Kannada OCR & AI Enhancement Pipeline
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An advanced, full-stack Optical Character Recognition (OCR) application specifically engineered for the Kannada language. This system seamlessly extracts text from complex PDF layouts, aggressively pre-processes the images for maximum clarity, and leverages Google's Gemini AI to correct OCR errors, fix broken conjuncts, and improve grammar.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🎯 Core Capabilities
 
-### `npm start`
+### 1. Advanced Image Pre-Processing & OCR
+- **High-Resolution PDF Conversion**: Extracts PDF pages to high-quality images via PyMuPDF (3.5x scale) to preserve text fidelity.
+- **Aggressive Image Enhancement**: Applies Gamma Correction (0.5), Contrast Stretching, CLAHE, Unsharp Masking, and Bilateral Filtering.
+- **Smart Binarization**: Evaluates 5 different thresholding techniques (Otsu, Adaptive-Gaussian, Adaptive-Mean, Triangle, Custom) and automatically selects the one yielding the best text density.
+- **Robust Column Detection**: Analyzes vertical projections with heavy smoothing and valley detection to intelligently parse multi-column layouts.
+- **Tesseract Engine**: Uses customized Tesseract configurations (`--oem 3 --psm 6 -l kan`) with confidence scoring.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 2. AI-Powered Refinement (Gemini Pro)
+- **Contextual Correction**: Raw text is passed to Gemini Pro to fix common Kannada OCR pitfalls.
+- **Grammar & Conjuncts**: Specifically prompted to fix broken conjuncts, correct word boundaries, spacing, and sentence structures.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 3. Modern React User Interface
+- **Bilingual Interface**: Full toggle support between English and Kannada UI text.
+- **Dynamic Theming**: Custom Glassmorphism design with Light and Dark mode variations.
+- **Live Progress Tracking**: Real-time visual feedback across 4 processing stages (Upload → OCR Processing → AI Enhancement → Complete).
+- **Export Options**: 1-click "Copy to Clipboard" and "Download as .txt".
 
-### `npm test`
+### 4. Automated Reporting
+- **Word Document Generation**: Automatically compiles the processed text, AI confidence scores, and statistics into a formatted `.docx` file (using "Noto Sans Kannada" font).
+- **Visual Debugging**: Generates bounding-box annotated images of the detected columns and text regions in a `debug_annotations/` folder.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 🛠️ Technology Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**Frontend (Client)**
+- **React.js** (Create React App)
+- Pure CSS with dynamic inline theme handling (No external UI libraries)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+**Backend (API Server)**
+- **Python 3**
+- **Flask** & **Flask-CORS** (REST API)
+- **OpenCV (`cv2`)** & **Pillow (`PIL`)** (Computer Vision & Image Manipulation)
+- **PyMuPDF (`fitz`)** (PDF Rendering)
+- **PyTesseract** (OCR Engine)
+- **Requests** (Gemini API Integration)
+- **python-docx** (Report Generation)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 📋 Prerequisites
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Before you begin, ensure you have the following installed:
+1. **Node.js** (v14+)
+2. **Python** (v3.8+)
+3. **Tesseract OCR**: Must be installed on your system with the Kannada language data pack (`kan`).
+   - *Windows*: Download installer and add to system PATH.
+   - *Linux*: `sudo apt install tesseract-ocr tesseract-ocr-kan`
+   - *macOS*: `brew install tesseract tesseract-lang`
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🚀 Setup and Installation
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Step 1: Backend Setup (Python API)
 
-## Learn More
+1. Navigate to the **project root directory** (where `backend.py` is located).
+2. Install the required Python packages:
+   ```bash
+   pip install flask flask-cors opencv-python pytesseract PyMuPDF Pillow requests python-docx
+   ```
+3. Setup your Gemini AI API key. Open (or create) the `api.py` file in the root directory and add your key:
+   ```python
+   # api.py
+   GEMINI_API_KEY = "your_google_gemini_api_key_here"
+   ```
+4. Start the Flask backend server:
+   ```bash
+   python backend.py
+   ```
+   *The API will start running on `http://localhost:5000`.*
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Step 2: Frontend Setup (React App)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. Open a new terminal and navigate to the React app directory:
+   ```bash
+   cd kannada-ocr-app
+   ```
+2. Install the Node modules:
+   ```bash
+   npm install
+   ```
+3. Start the React development server:
+   ```bash
+   npm start
+   ```
+   *The UI will launch in your browser at `http://localhost:3000`.*
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 💡 Usage Guide
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. Open the application at `http://localhost:3000`.
+2. Use the toggle buttons at the top right to select your preferred **Theme** (Light/Dark) and **Language** (English/Kannada).
+3. Drag and drop a Kannada PDF into the upload zone (or click to browse).
+4. Click **Start AI Processing**. Wait as the pipeline extracts the text, runs image enhancement, and queries the Gemini AI.
+5. Once complete, the refined text will appear in the text area.
+6. Use the **Download** or **Copy** buttons to retrieve your text. 
+7. Check the project root directory for the automatically generated `.docx` report and the `debug_annotations/` folder for visual proof of the column detection.
