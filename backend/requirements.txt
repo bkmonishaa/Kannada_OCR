@@ -1,0 +1,8 @@
+flask
+flask-cors
+gunicorn
+# OCR libraries (add later once wiring works)
+# pillow
+# pytesseract
+# pdf2image
+# opencv-python-headless
